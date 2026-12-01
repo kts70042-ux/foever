@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#1b63c9">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="지구촌교회 포에버공동체 시니어 스마트폰 교실 — 1강부터 7강까지, 위아래로 길게 밀지 않고 한 화면에서 골라 바로 따라 하는 강의 목록">
+<meta name="description" content="시니어 스마트폰 교실 — 누구나 쉽게 따라하는 강의 목록, 위아래로 길게 밀지 않고 한 화면에서 골라 바로 따라 하는 스마트폰 사용법">
 <title>📱 시니어 스마트폰 교실 — 강의 고르기</title>
 <style>
   :root{
@@ -210,10 +210,10 @@
 
   <header>
     <div class="brand">
-      <p class="org">지구촌교회 포에버공동체</p>
+      <p class="org">누구나 쉽게 따라하는</p>
       <h1>📱 시니어 스마트폰 교실</h1>
     </div>
-    <span class="count" id="count">총 7강</span>
+    <span class="count" id="count">계속 업데이트</span>
   </header>
 
   <section class="picker">
@@ -305,7 +305,7 @@ const LESSONS = [
              '<b>' + L.no + '</b> · ' + L.chip +
            '</button>';
   }).join("");
-  document.getElementById("count").textContent = "총 " + LESSONS.length + "강";
+  /* 강의 수 표시는 두지 않습니다 — 새 강의가 계속 올라와도 같은 화면 그대로 쓰도록 '계속 업데이트' 고정 */
 
   var chipBtns = chipsEl.querySelectorAll(".chip");
 
