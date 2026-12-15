@@ -86,15 +86,15 @@
   .view.on{animation:swap .2s ease;}
 
   /* ── 1단계 : 주제 카드 ── */
-  .cards{flex:1 1 auto;display:flex;flex-direction:column;gap:9px;min-height:0;}
+  .cards{flex:1 1 auto;display:flex;flex-direction:column;gap:7px;min-height:0;overflow-y:auto;}
   .cat{
     --accent:#1b63c9;
-    flex:1 1 auto;min-height:76px;width:100%;
+    flex:1 1 auto;min-height:62px;width:100%;
     display:flex;align-items:center;gap:13px;
     text-align:left;font-family:inherit;cursor:pointer;
     background:var(--card);border:1px solid var(--line);
     border-left:9px solid var(--accent);border-radius:19px;
-    padding:12px 13px 12px 14px;
+    padding:9px 13px 9px 14px;
     box-shadow:0 7px 18px rgba(30,50,90,.10);
     transition:transform .1s ease, box-shadow .15s ease;
   }
@@ -398,8 +398,8 @@ const CATEGORIES = [
     ]
   },
   {
-    name: "AI 첫걸음", icon: "🤖", color: "#6c5ce7",
-    sub: "인공지능 도우미 · 챗지피티 · 제미나이 첫걸음",
+    name: "AI 활용법", icon: "🤖", color: "#6c5ce7",
+    sub: "챗지피티 · 제미나이 설치와 첫 질문",
     lessons: [
       { title: "시니어 AI 첫걸음 1강", desc: "AI란? · 챗지피티와 제미나이 설치와 첫 질문", file: "ai_start_1.html" }
     ]
