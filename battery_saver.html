@@ -847,8 +847,10 @@
   body.vcap .foot #row1,
   body.vcap .foot .nav,
   body.vcap .foot .help-line{display:none !important;}
-  body.vcap .vbar{display:flex;align-items:center;justify-content:space-between;
-    padding:5px 6px 1px;font-size:13.5px;font-weight:900;color:#7d8794;letter-spacing:-.3px;}
+  body.vcap .vbar{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:5px 6px 1px;font-size:13.0px;font-weight:900;color:#7d8794;letter-spacing:-.3px;
+    white-space:nowrap;}
+  body.vcap .vbar > span{white-space:nowrap;}
   body.vcap .vbar b{color:#123b7a;}
   body.vcap .card{overflow:hidden;}
   body.vcap .card.fin .path4{display:flex !important;}
@@ -1066,7 +1068,7 @@
       <button id="prev" type="button">◀ 이전</button>
       <button class="go" id="next" type="button">다음 ▶</button>
     </div>
-    <div class="vbar"><span><b>시니어 스마트폰 교실</b> · 배터리 사용량과 절전 모드</span><span id="vch">1 / 11</span></div>
+    <div class="vbar"><span><b>시니어 스마트폰 교실</b> · 배터리와 절전</span><span id="vch">1 / 11</span></div>
     <div class="help-line">
       <div class="fsz" role="group" aria-label="글자 크기 조절">
         <button id="tsdown" type="button" aria-label="글자 작게">가−</button>
