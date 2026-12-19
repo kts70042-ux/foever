@@ -926,7 +926,19 @@
   body.vcap .card.fin .stagewrap{min-height:0;max-height:none;}
   body.vcap .again{display:none !important;}
   body.vcap #main.has-more::after{display:none;}
-  .xout{position:absolute !important;left:0;right:0;top:0;bottom:0;z-index:9;pointer-events:none;}
+  .xout{position:absolute !important;left:10px;right:10px;top:0;bottom:0;z-index:9;pointer-events:none;}
+
+  /* ── 카드뉴스식 좌우 슬라이드 전환 ──
+     #main 을 화면 가장자리까지 넓힌 뒤(음수 여백 + 같은 안쪽 여백) 카드 양옆으로 흘려
+     넘치는 부분을 잘라 낸다. 카드 위치·크기는 그대로다. */
+  #main{margin:0 -10px;padding:0 10px;overflow:hidden;}
+  @supports (overflow: clip){
+    #main{overflow-x:clip;overflow-y:visible;}
+  }
+  #main.has-more::after{left:10px;right:10px;}
+  .card.sl-abs{position:absolute !important;left:10px;right:10px;top:0;bottom:0;z-index:2;
+    pointer-events:none;}
+  .card.sl-front{z-index:3;}
 
   @media (max-height:600px){
     #c1{padding:9px 11px 10px;gap:4px;}
@@ -1212,6 +1224,15 @@
   var NS = "http://www.w3.org/2000/svg";
   var FADE = 0.13;
   var RENDERING = false;
+
+  /* 카드뉴스식 좌우 슬라이드 전환 */
+  var SL_DUR = 340;
+  var SL_EASE = "cubic-bezier(.22,.8,.28,1)";
+  var SL_MIN = 55;          /* 손을 뗄 때 넘기기 최소 이동(px) */
+  var SL_FLICK = 0.42;      /* 빠른 플릭 기준(px/ms) */
+  var SL_FLICK_MIN = 22;    /* 플릭으로 인정할 최소 이동(px) */
+  var slState = null;
+  var dragTok = 0;
 
   function $(id) { return document.getElementById(id); }
 
@@ -1860,8 +1881,7 @@
   function playFrom(n, resume) {
     var tk = token;
     if (!resume) { stopAudio(); tk = token; }
-    cur = n;
-    if (!VCAP) { show(n); }
+    if (!VCAP) { showAnimated(n); } else { cur = n; }
     if (!resume) { resetChapter(n); }
     var a = new Audio(VOICE[n]);
     audio = a;
@@ -1961,10 +1981,7 @@
       : '<span class="v1">🎬 처음부터 끝까지</span><span class="v2">영상처럼 보기</span>';
   }
 
-  function show(n) {
-    if (n < 0 || n > TOTAL - 1) { return; }
-    cur = n;
-    for (var k = 0; k < TOTAL; k++) { cards[k].hidden = (k !== n); }
+  function applyUI(n) {
     if (elFill) { elFill.style.width = Math.round((n + 1) / TOTAL * 100) + "%"; }
     if (elPrev) { elPrev.disabled = (n === 0); }
     if (elNav) { elNav.hidden = (n === 0); }
@@ -1977,6 +1994,67 @@
     }
     try { cards[n].scrollTop = 0; } catch (e) {}
     refreshMore();
+  }
+
+  function clearCardFx(c) {
+    c.classList.remove("sl-abs", "sl-front");
+    c.style.transition = "";
+    c.style.transform = "";
+  }
+
+  function finishSlide() {
+    if (!slState) { return; }
+    var st = slState;
+    slState = null;
+    clearTimeout(st.timer);
+    var out = cards[st.prev], inn = cards[st.cur];
+    out.hidden = true;
+    clearCardFx(out);
+    clearCardFx(inn);
+    refreshMore();
+  }
+
+  /* 즉시 전환 (검사·시크·처음 열기) */
+  function show(n) {
+    if (n < 0 || n > TOTAL - 1) { return; }
+    finishSlide();
+    cur = n;
+    for (var k = 0; k < TOTAL; k++) {
+      cards[k].hidden = (k !== n);
+      clearCardFx(cards[k]);
+    }
+    applyUI(n);
+  }
+
+  /* 장 넘김 — 다음은 왼쪽으로, 이전은 오른쪽으로 카드가 스르륵 밀려 넘어간다 */
+  function showAnimated(n) {
+    if (n < 0 || n > TOTAL - 1) { return; }
+    if (VCAP) { cur = n; return; }
+    if (n === cur) { show(n); return; }
+    var prev = cur;
+    finishSlide();
+    var dir = (n > prev) ? 1 : -1;
+    var out = cards[prev], inn = cards[n];
+    for (var k = 0; k < TOTAL; k++) { cards[k].hidden = (k !== prev && k !== n); }
+    out.hidden = false;
+    inn.hidden = false;
+    out.classList.remove("sl-front");
+    out.classList.add("sl-abs");
+    inn.classList.remove("sl-abs");
+    inn.classList.add("sl-front");
+    out.style.transition = "none";
+    inn.style.transition = "none";
+    out.style.transform = "translate3d(0,0,0)";
+    inn.style.transform = "translate3d(" + (dir * 100) + "%,0,0)";
+    void inn.offsetWidth;
+    var tr = "transform " + SL_DUR + "ms " + SL_EASE;
+    out.style.transition = tr;
+    inn.style.transition = tr;
+    out.style.transform = "translate3d(" + (-dir * 100) + "%,0,0)";
+    inn.style.transform = "translate3d(0,0,0)";
+    cur = n;
+    applyUI(n);
+    slState = { prev: prev, cur: n, timer: window.setTimeout(finishSlide, SL_DUR + 50) };
   }
 
   if (elSay) {
@@ -2040,28 +2118,141 @@
   tap($("helpLink"), function () { if (elSheet) { elSheet.hidden = false; } });
   tap($("helpClose"), function () { if (elSheet) { elSheet.hidden = true; } });
 
-  /* 손가락으로 넘기기 */
-  if (elMain) {
-    var tx2 = null, ty2 = null;
-    function isPractice(t) {
-      if (!t) { return false; }
-      if (t.closest && (t.closest(".stage") || t.closest("button"))) { return true; }
-      return (t.tagName === "INPUT" || t.tagName === "BUTTON");
+  /* ════════════════ 손가락으로 넘기기 — 손가락을 따라 카드가 밀리고, 떼면 넘어가거나 돌아온다 ════════════════ */
+  var SW = { on: false, x0: 0, y0: 0, t0: 0, lx: 0, lt: 0, vx: 0, axis: 0, dir: 0, nb: -1, dx: 0 };
+
+  function nowMs() {
+    try { return (window.performance && window.performance.now) ? window.performance.now() : Date.now(); }
+    catch (e) { return Date.now(); }
+  }
+
+  function isPracticeTouch(t) {
+    if (!t) { return false; }
+    if (t.closest && (t.closest(".stage") || t.closest("button") || t.closest("input") ||
+                      t.closest("textarea") || t.closest("select") || t.closest("a"))) { return true; }
+    var tg = t.tagName;
+    return (tg === "INPUT" || tg === "BUTTON" || tg === "TEXTAREA" || tg === "SELECT" || tg === "A");
+  }
+
+  function dragBegin() {
+    var c = cards[cur];
+    c.style.transition = "none";
+    if (SW.nb >= 0) {
+      var nb = cards[SW.nb];
+      nb.hidden = false;
+      try { nb.scrollTop = 0; } catch (e) {}
+      nb.classList.remove("sl-front");
+      nb.classList.add("sl-abs", "sl-front");
+      nb.style.transition = "none";
+      nb.style.transform = "translate3d(" + (SW.dir * 100) + "%,0,0)";
     }
+  }
+
+  function dragSet(dx) {
+    var eff = dx;
+    if (SW.nb < 0) { eff = dx * 0.32; }
+    cards[cur].style.transform = "translate3d(" + eff + "px,0,0)";
+    if (SW.nb >= 0) {
+      cards[SW.nb].style.transform = "translate3d(calc(" + (SW.dir * 100) + "% + " + eff + "px),0,0)";
+    }
+  }
+
+  function dragClean() {
+    SW.on = false; SW.axis = 0; SW.dir = 0; SW.nb = -1; SW.dx = 0; SW.vx = 0;
+  }
+
+  function dragCancel() {
+    var tok = ++dragTok;
+    var dir = SW.dir, nbIdx = SW.nb, curCard = cards[cur];
+    dragClean();
+    var nb = (nbIdx >= 0) ? cards[nbIdx] : null;
+    var tr = "transform 210ms " + SL_EASE;
+    curCard.style.transition = tr;
+    curCard.style.transform = "translate3d(0,0,0)";
+    if (nb) {
+      nb.style.transition = tr;
+      nb.style.transform = "translate3d(" + (dir * 100) + "%,0,0)";
+    }
+    window.setTimeout(function () {
+      if (tok !== dragTok) { return; }
+      if (nb) { nb.hidden = true; clearCardFx(nb); }
+      clearCardFx(curCard);
+      refreshMore();
+    }, 250);
+  }
+
+  function dragCommit() {
+    var prev = cur, n = SW.nb, dir = SW.dir;
+    ++dragTok;
+    dragClean();
+    var out = cards[prev], inn = cards[n];
+    var tr = "transform " + SL_DUR + "ms " + SL_EASE;
+    out.style.transition = tr;
+    inn.style.transition = tr;
+    out.style.transform = "translate3d(" + (-dir * 100) + "%,0,0)";
+    inn.style.transform = "translate3d(0,0,0)";
+    cur = n;
+    for (var k = 0; k < TOTAL; k++) { cards[k].hidden = (k !== prev && k !== n); }
+    applyUI(n);
+    slState = { prev: prev, cur: n, timer: window.setTimeout(function () {
+      finishSlide();
+      playFrom(n, false);
+    }, SL_DUR + 50) };
+  }
+
+  if (elMain) {
     elMain.addEventListener("touchstart", function (e) {
-      if (isPractice(e && e.target)) { tx2 = null; return; }
+      if (SW.on) { return; }
+      if (VCAP) { return; }
       if (!e.touches || e.touches.length !== 1) { return; }
-      tx2 = e.touches[0].clientX; ty2 = e.touches[0].clientY;
+      if (isPracticeTouch(e.target)) { return; }
+      finishSlide();
+      var t = e.touches[0], tm = nowMs();
+      SW.on = true; SW.x0 = t.clientX; SW.y0 = t.clientY; SW.lx = t.clientX; SW.lt = tm; SW.t0 = tm;
+      SW.vx = 0; SW.dx = 0; SW.axis = 0; SW.dir = 0; SW.nb = -1;
     }, { passive: true });
-    elMain.addEventListener("touchend", function (e) {
-      if (tx2 === null || !e.changedTouches || !e.changedTouches.length) { tx2 = null; return; }
-      var t = e.changedTouches[0];
-      var dx = t.clientX - tx2, dy = t.clientY - ty2;
-      tx2 = null; ty2 = null;
-      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) {
-        var n = cur + (dx < 0 ? 1 : -1);
-        if (n >= 0 && n < TOTAL) { playFrom(n, false); }
+    elMain.addEventListener("touchmove", function (e) {
+      if (!SW.on || !e.touches || !e.touches.length) { return; }
+      if (SW.axis === 2) { return; }
+      var t = e.touches[0], tm = nowMs();
+      var dx = t.clientX - SW.x0, dy = t.clientY - SW.y0;
+      if (SW.axis === 0) {
+        if (Math.abs(dx) < 5 && Math.abs(dy) < 5) { return; }
+        if (Math.abs(dy) > Math.abs(dx) * 1.05) { SW.axis = 2; return; }
+        SW.axis = 1;
+        SW.dir = (dx < 0) ? 1 : -1;
+        SW.nb = cur + SW.dir;
+        if (SW.nb < 0 || SW.nb > TOTAL - 1) { SW.nb = -1; }
+        dragBegin();
       }
+      if (e.cancelable) { e.preventDefault(); }
+      var dtt = tm - SW.lt;
+      if (dtt > 0) {
+        SW.vx = (t.clientX - SW.lx) / dtt;
+        SW.lx = t.clientX; SW.lt = tm;
+      }
+      SW.dx = dx;
+      dragSet(dx);
+    }, { passive: false });
+    elMain.addEventListener("touchend", function (e) {
+      if (!SW.on) { return; }
+      if (SW.axis !== 1) { dragClean(); return; }
+      var t = (e.changedTouches && e.changedTouches.length) ? e.changedTouches[0] : null;
+      var dx = t ? (t.clientX - SW.x0) : SW.dx;
+      var tm = nowMs();
+      var dt = Math.max(1, tm - SW.t0);
+      var v = (tm - SW.lt <= 90) ? SW.vx : 0;
+      var avg = dx / dt;
+      if (Math.abs(avg) > Math.abs(v)) { v = avg; }
+      var far = Math.abs(dx) >= SL_MIN;
+      var flick = Math.abs(v) >= SL_FLICK && Math.abs(dx) >= SL_FLICK_MIN;
+      var same = (dx < 0) === (SW.dir === 1);
+      if ((far || flick) && same && SW.nb >= 0) { dragCommit(); }
+      else { dragCancel(); }
+    }, { passive: true });
+    elMain.addEventListener("touchcancel", function () {
+      if (!SW.on) { return; }
+      if (SW.axis === 1) { dragCancel(); } else { dragClean(); }
     }, { passive: true });
   }
 
