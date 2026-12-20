@@ -1574,7 +1574,9 @@
     }
 
     function advance(to) {
-      USR[ch] = true;
+      if (!audio || audio.paused || audio.ended) {
+        USR[ch] = true;
+      }
       SIMS[ch].show(to);
     }
 
@@ -1966,6 +1968,7 @@
     audio = a;
     a.preload = "auto";
     a.onplay = function () {
+      USR[n] = false;
       setSay("⏸ 잠깐 멈춤", true);
       if (raf) { cancelAnimationFrame(raf); }
       loop(tk);
