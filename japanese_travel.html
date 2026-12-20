@@ -3,57 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F5F2EA">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F8F4EC">
+<script>
+/* 저장해 둔 바탕 색을 첫 화면 전에 적용한다 (읽기만 하고 저장하지 않음) */
+try { var st = localStorage.getItem('jp_web_theme'); if (st === 'paper' || st === 'white' || st === 'green' || st === 'dark') document.documentElement.setAttribute('data-theme', st); } catch (e) {}
+</script>
 <title>8개월 일본어 여행 수첩 · 1일차·2일차</title>
 <meta name="description" content="2027년 8월 가족 일본여행을 위한 매일 일본어 — 1일차 아행 あいうえお · 2일차 카행 かきくけこ. 원어민 시범 듣고 4초 따라 말하기와 오늘의 테스트.">
 <meta property="og:title" content="8개월 일본어 여행 수첩 (1일차·2일차)">
 <meta property="og:description" content="1일차 아행 あいうえお · 2일차 카행 かきくけこ — 원어민 소리를 듣고 4초 동안 따라 말해 보세요.">
 <style>
 :root{
-  --ground:#F5F2EA;
+  color-scheme:light;
+  --ground:#F8F4EC;
   --card:#FFFEFB;
-  --fill:#F2EEE4;
-  --text:#1F1B15;
-  --quiet:#6B6255;
-  --faint:#9A9183;
+  --fill:#EFE9DD;
+  --text:#1C1917;
+  --quiet:#57534E;
+  --faint:#6E6559;
   --key:#B3372A;
   --on-key:#FFFFFF;
   --good:#256D45;
-  --good-bg:#E7F2EA;
-  --bad:#AE2A20;
-  --bad-bg:#F8E7E4;
+  --good-bg:#E3F0E7;
+  --bad:#A82A21;
+  --bad-bg:#F8E5E2;
   --on-bad:#FFFFFF;
   --try-bg:#FBF0DB;
   --try-ink:#7A4A00;
   --try-track:#EFD7A8;
-  --try-fill:#D97706;
+  --try-fill:#B45309;
   --focus:#2D4A6B;
   --r-card:20px;
   --r-in:12px;
   --jp:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP","Meiryo",Pretendard,sans-serif;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --ground:#12110E;
-    --card:#1D1B17;
-    --fill:#2B2822;
-    --text:#F3EFE6;
-    --quiet:#BDB3A3;
-    --faint:#8B8274;
-    --key:#E27862;
-    --on-key:#1A0F0B;
-    --good:#8BD3A8;
-    --good-bg:#1E2C23;
-    --bad:#F2A092;
-    --bad-bg:#31201D;
-    --on-bad:#1A0F0B;
-    --try-bg:#3A2D15;
-    --try-ink:#F7C873;
-    --try-track:#564220;
-    --try-fill:#F2A93B;
-    --focus:#A9C4E6;
-  }
+/* ---------- 바탕 색 4종 (☀️ 종이 기본 · ☁️ 흰색 · 🌿 연두 · 🌙 밤) ----------
+   기기의 다크 모드 설정으로 자동 전환하지 않고, 화면 위 바탕 색 버튼으로만 바뀐다. */
+html[data-theme="paper"]{
+  color-scheme:light;
+  --ground:#F8F4EC;--card:#FFFEFB;--fill:#EFE9DD;--text:#1C1917;--quiet:#57534E;--faint:#6E6559;--key:#B3372A;--on-key:#FFFFFF;
+  --good:#256D45;--good-bg:#E3F0E7;--bad:#A82A21;--bad-bg:#F8E5E2;--on-bad:#FFFFFF;
+  --try-bg:#FBF0DB;--try-ink:#7A4A00;--try-track:#EFD7A8;--try-fill:#B45309;--focus:#2D4A6B;
+}
+html[data-theme="white"]{
+  color-scheme:light;
+  --ground:#F4F6F8;--card:#FFFFFF;--fill:#E6EAEE;--text:#111827;--quiet:#4B5563;--faint:#5F6775;--key:#B3372A;--on-key:#FFFFFF;
+  --good:#1F6B43;--good-bg:#E3F0E8;--bad:#A82A21;--bad-bg:#FBE6E4;--on-bad:#FFFFFF;
+  --try-bg:#FEF1D8;--try-ink:#7A4A00;--try-track:#EFD5A0;--try-fill:#B45309;--focus:#2D4A6B;
+}
+html[data-theme="green"]{
+  color-scheme:light;
+  --ground:#ECF4EB;--card:#FAFDF9;--fill:#DCEBD9;--text:#17241A;--quiet:#425446;--faint:#5E7361;--key:#1E6B43;--on-key:#FFFFFF;
+  --good:#1B5E3A;--good-bg:#D9EEE0;--bad:#9E2A20;--bad-bg:#F7E3E0;--on-bad:#FFFFFF;
+  --try-bg:#FCF2D6;--try-ink:#6E4600;--try-track:#E7D29C;--try-fill:#B45309;--focus:#24507A;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#191614;--card:#24201D;--fill:#2C2723;--text:#F5F1EA;--quiet:#C2BAB0;--faint:#9A9082;--key:#E26D5A;--on-key:#1A0F0B;
+  --good:#8BD3A8;--good-bg:#1E2C23;--bad:#F2A092;--bad-bg:#31201D;--on-bad:#1A0F0B;
+  --try-bg:#3A2D15;--try-ink:#F7C873;--try-track:#564220;--try-fill:#F2A93B;--focus:#A9C4E6;
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
@@ -104,6 +113,55 @@ h1,h2,h3,p,ul,ol{margin:0}
   white-space:nowrap;
 }
 .dday strong{font-size:18px;font-weight:800;color:var(--key)}
+
+/* ---------- 바탕 색 선택 (☀️ 종이 · ☁️ 흰색 · 🌿 연두 · 🌙 밤) ---------- */
+.theme-bar{margin-top:12px;min-width:0}
+.theme-label{margin:0 2px 5px;font-size:14px;font-weight:700;line-height:1.2;color:var(--quiet)}
+.themes{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:4px;
+  padding:4px;
+  background:var(--fill);
+  border-radius:14px;
+}
+.theme-btn{
+  appearance:none;border:0;
+  min-width:0;min-height:46px;
+  padding:4px 2px;
+  border-radius:10px;
+  background:transparent;
+  color:var(--quiet);
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:4px;
+  font-size:clamp(13px,3.4vw,15px);
+  font-weight:700;
+  line-height:1.15;
+  letter-spacing:-.01em;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:transform .12s ease-out,background-color .15s ease-out,color .15s ease-out,box-shadow .15s ease-out;
+}
+.theme-btn:active{transform:scale(.97)}
+.theme-btn .sw{
+  flex:0 0 auto;
+  width:14px;height:14px;
+  border-radius:50%;
+  box-shadow:inset 0 0 0 1.5px rgba(120,110,100,.55);
+}
+.theme-btn[data-theme-set="paper"] .sw{background:#F8F4EC}
+.theme-btn[data-theme-set="white"] .sw{background:#F4F6F8}
+.theme-btn[data-theme-set="green"] .sw{background:#ECF4EB}
+.theme-btn[data-theme-set="dark"] .sw{background:#191614}
+.theme-btn[aria-pressed="true"]{
+  background:var(--card);
+  color:var(--text);
+  font-weight:800;
+  box-shadow:inset 0 0 0 2px var(--key);
+}
+@media (max-width:359px){
+  .themes{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 
 /* ---------- 일차 선택 (1일차 · 2일차) ---------- */
 .days{
@@ -496,6 +554,8 @@ h1,h2,h3,p,ul,ol{margin:0}
   .result-actions .btn{min-width:200px}
   .days{max-width:560px}
   .day-btn{min-height:54px;font-size:17px}
+  .theme-bar{max-width:560px}
+  .theme-btn{font-size:15px}
 }
 </style>
 </head>
@@ -506,6 +566,15 @@ h1,h2,h3,p,ul,ol{margin:0}
     <div class="top-row">
       <h1>8개월 일본어 여행 수첩</h1>
       <span class="dday" id="dday">여행까지 <strong>D-224</strong></span>
+    </div>
+    <div class="theme-bar">
+      <p class="theme-label" id="themeLabel">바탕 색</p>
+      <div class="themes" role="group" aria-labelledby="themeLabel">
+        <button type="button" class="theme-btn" data-theme-set="paper" aria-pressed="true"><span class="sw" aria-hidden="true"></span>☀️ 종이</button>
+        <button type="button" class="theme-btn" data-theme-set="white" aria-pressed="false"><span class="sw" aria-hidden="true"></span>☁️ 흰색</button>
+        <button type="button" class="theme-btn" data-theme-set="green" aria-pressed="false"><span class="sw" aria-hidden="true"></span>🌿 연두</button>
+        <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false"><span class="sw" aria-hidden="true"></span>🌙 밤</button>
+      </div>
     </div>
     <nav class="days" role="tablist" aria-label="일차 선택">
       <button type="button" class="day-btn" role="tab" id="daybtn-1" aria-selected="true" data-day="1">1일차 · 아행 <span class="jp" lang="ja">あいうえお</span></button>
@@ -969,6 +1038,25 @@ var AUDIO = {
     get: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
     set: function(k, v){ try { localStorage.setItem(k, String(v)); } catch(e){} }
   };
+
+  /* ---------- 바탕 색 선택 (☀️ 종이 · ☁️ 흰색 · 🌿 연두 · 🌙 밤) ---------- */
+  var THEME_KEY = 'jp_web_theme';
+  var THEME_COLORS = { paper: '#F8F4EC', white: '#F4F6F8', green: '#ECF4EB', dark: '#191614' };
+  var themeBtns = $$('.theme-btn');
+  function applyTheme(name, persist){
+    if (!Object.prototype.hasOwnProperty.call(THEME_COLORS, name)) name = 'paper';
+    document.documentElement.setAttribute('data-theme', name);
+    themeBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-theme-set') === name ? 'true' : 'false');
+    });
+    var tc = $('meta[name="theme-color"]');
+    if (tc) tc.setAttribute('content', THEME_COLORS[name]);
+    if (persist) store.set(THEME_KEY, name);
+  }
+  themeBtns.forEach(function(b){
+    b.addEventListener('click', function(){ applyTheme(b.getAttribute('data-theme-set'), true); });
+  });
+  applyTheme(store.get(THEME_KEY), false);
 
   /* ---------- D-day to the family trip (August 2027) ---------- */
   (function(){
