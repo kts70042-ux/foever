@@ -163,35 +163,109 @@ h1,h2,h3,p,ul,ol{margin:0}
   .themes{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* ---------- 일차 선택 (1~3일차) ---------- */
-.days{
+/* ---------- 날짜·일차 이동 (◀ ▶ + 달·날짜 선택) ---------- */
+.daynav{margin-top:12px;min-width:0}
+.daynav-row{
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:4px;
-  padding:4px;
-  margin-top:12px;
-  background:var(--fill);
-  border-radius:16px;
+  grid-template-columns:56px minmax(0,1fr) 56px;
+  gap:6px;
+  align-items:stretch;
 }
-.day-btn{
+.nav-arrow{
   appearance:none;border:0;
-  min-height:52px;
-  padding:8px 4px;
-  border-radius:12px;
-  background:transparent;
-  color:var(--quiet);
-  font-size:clamp(13.5px,3.75vw,17px);
-  font-weight:800;
-  line-height:1.25;
-  letter-spacing:-.01em;
+  min-width:56px;min-height:64px;
+  padding:0;
+  border-radius:16px;
+  background:var(--fill);
+  color:var(--text);
+  font-size:22px;font-weight:800;line-height:1;
+  display:grid;place-items:center;
+  cursor:pointer;
+  transition:transform .12s ease-out,background-color .15s ease-out,color .15s ease-out,opacity .15s ease-out;
+}
+.nav-arrow:active:not(:disabled){transform:scale(.96);background:var(--card)}
+.nav-arrow:disabled{opacity:.35;cursor:default}
+.day-center{
+  appearance:none;border:0;min-width:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  padding:6px 22px 6px 12px;
+  position:relative;
+  border-radius:16px;
+  background:var(--card);
+  box-shadow:inset 0 0 0 1.5px var(--fill);
+  color:var(--text);
+  text-align:center;
+  cursor:pointer;
+  transition:background-color .15s ease-out;
+}
+.day-center:active{background:var(--fill)}
+.dc-date{font-size:clamp(12.5px,3.5vw,14.5px);font-weight:700;line-height:1.3;color:var(--quiet);white-space:nowrap}
+.dc-day{font-size:clamp(15.5px,4.5vw,18px);font-weight:800;line-height:1.3;white-space:nowrap}
+.dc-day .jp{font-weight:700}
+.dc-caret{
+  position:absolute;right:8px;top:50%;
+  transform:translateY(-50%);
+  font-size:12px;line-height:1;color:var(--quiet);
+  transition:transform .15s ease-out;
+}
+.day-center[aria-expanded="false"] .dc-caret{transform:translateY(-50%) rotate(-90deg)}
+.date-picker{
+  margin-top:6px;
+  padding:10px 10px 12px;
+  border-radius:16px;
+  background:var(--fill);
+}
+.pick-row + .pick-row{margin-top:10px}
+.pick-label{margin:0 2px 5px;font-size:13.5px;font-weight:700;line-height:1.2;color:var(--quiet)}
+.months{display:flex;flex-wrap:wrap;gap:6px}
+.month-chip{
+  appearance:none;border:0;
+  min-width:60px;min-height:44px;
+  padding:6px 14px;
+  border-radius:999px;
+  background:var(--card);
+  color:var(--text);
+  font-size:16px;font-weight:800;line-height:1.2;
   white-space:nowrap;
   cursor:pointer;
   transition:transform .12s ease-out,background-color .15s ease-out,color .15s ease-out;
 }
-.day-btn .jp{font-weight:700}
-.day-btn:active{transform:scale(.97)}
-.day-btn[aria-selected="true"]{background:var(--key);color:var(--on-key)}
-.days .day-btn:last-child:nth-child(odd){grid-column:1 / -1}
+.month-chip:active{transform:scale(.96)}
+.month-chip[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
+.daychips{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(48px,1fr));
+  gap:5px;
+}
+.day-chip{
+  appearance:none;border:0;
+  min-width:44px;min-height:54px;
+  padding:4px 2px;
+  border-radius:12px;
+  background:var(--card);
+  color:var(--text);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  line-height:1.12;
+  cursor:pointer;
+  transition:transform .12s ease-out,background-color .15s ease-out,color .15s ease-out;
+}
+.day-chip:active{transform:scale(.96)}
+.day-chip .dc-n{font-size:19px;font-weight:800}
+.day-chip .dc-t{font-size:12px;font-weight:700;color:var(--quiet);white-space:nowrap}
+.day-chip.is-today{box-shadow:inset 0 0 0 2px var(--key)}
+.day-chip[aria-pressed="true"]{background:var(--key);color:var(--on-key);box-shadow:none}
+.day-chip[aria-pressed="true"] .dc-t{color:var(--on-key)}
+@media (max-width:399px){
+  .daynav-row{grid-template-columns:48px minmax(0,1fr) 48px;gap:5px}
+  .nav-arrow{min-width:48px;min-height:60px;font-size:20px}
+  .daychips{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
+  .day-chip{min-height:50px}
+  .day-chip .dc-n{font-size:17px}
+  .day-chip .dc-t{font-size:11px}
+}
+@media (max-width:359px){
+  .dc-day .jp{display:none}
+}
 .today{
   margin-top:10px;
   font-size:19px;font-weight:700;line-height:1.4;
@@ -235,7 +309,7 @@ h1,h2,h3,p,ul,ol{margin:0}
 }
 .tab:active{transform:scale(.97)}
 .tab[aria-selected="true"]{background:var(--key);color:var(--on-key)}
-.tab:focus-visible,button:focus-visible,.day-btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tab:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 
 /* ---------- shared surfaces ---------- */
 .panel{min-width:0}
@@ -553,8 +627,7 @@ h1,h2,h3,p,ul,ol{margin:0}
   .road-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px;padding:10px 22px}
   .result-actions{flex-direction:row;justify-content:center}
   .result-actions .btn{min-width:200px}
-  .days{max-width:560px}
-  .day-btn{min-height:54px;font-size:17px}
+  .daynav{max-width:560px}
   .theme-bar{max-width:560px}
   .theme-btn{font-size:15px}
 }
@@ -577,10 +650,28 @@ h1,h2,h3,p,ul,ol{margin:0}
         <button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false"><span class="sw" aria-hidden="true"></span>🌙 밤</button>
       </div>
     </div>
-    <nav class="days" role="tablist" aria-label="일차 선택">
-      <button type="button" class="day-btn" role="tab" id="daybtn-1" aria-selected="true" data-day="1">1일차 · 아행 <span class="jp" lang="ja">あいうえお</span></button>
-      <button type="button" class="day-btn" role="tab" id="daybtn-2" aria-selected="false" data-day="2" tabindex="-1">2일차 · 카행 <span class="jp" lang="ja">かきくけこ</span></button>
-      <button type="button" class="day-btn" role="tab" id="daybtn-3" aria-selected="false" data-day="3" tabindex="-1">3일차 · 사행 <span class="jp" lang="ja">さしすせそ</span></button>
+    <nav class="daynav" aria-label="날짜·일차 이동">
+      <div class="daynav-row">
+        <button type="button" class="nav-arrow" id="prevDay" aria-label="이전 날" disabled>◀</button>
+        <button type="button" class="day-center" id="dayCenter" aria-expanded="true" aria-controls="datePicker">
+          <span class="dc-date" id="dayCenterDate">📅 12월 25일 (금)</span>
+          <span class="dc-day" id="dayCenterDay">3일차 · 사행 <span class="jp" lang="ja">さしすせそ</span></span>
+          <span class="dc-caret" aria-hidden="true">▾</span>
+        </button>
+        <button type="button" class="nav-arrow" id="nextDay" aria-label="다음 날" disabled>▶</button>
+      </div>
+      <div class="date-picker" id="datePicker">
+        <div class="pick-row">
+          <p class="pick-label" id="pickMonthLabel">달 선택</p>
+          <div class="months" role="group" aria-labelledby="pickMonthLabel" id="monthChips">
+            <button type="button" class="month-chip" data-month="2026-12" aria-pressed="true" aria-label="2026년 12월">12월</button>
+          </div>
+        </div>
+        <div class="pick-row">
+          <p class="pick-label" id="pickDayLabel">날짜 선택</p>
+          <div class="daychips" role="group" aria-labelledby="pickDayLabel" id="dayChips"></div>
+        </div>
+      </div>
     </nav>
     <p class="today" id="todayLine"><strong>1일차</strong> · 오늘은 아행 5글자 + 단어 4개 + 인사 2마디</p>
     <p class="course">1~10일차 히라가나 기초 글자 → 11일차~1개월차 가타카나·숫자·가격 → 2~8개월차 여행 회화</p>
@@ -1555,35 +1646,94 @@ var AUDIO = {
     });
   });
 
-  /* ---------- 일차 선택 (1~3일차) ---------- */
+  /* ---------- 날짜·일차 이동 (◀ ▶ + 달·날짜 선택) ---------- */
+  /* 새 일차를 더할 때: DAY_META 에 date('YYYY-MM-DD')·label·jp·today·quizTitle 을 넣으면
+     달·날짜 칩이 자동으로 늘어나고 첫 방문 기본 일차도 최신 일차가 된다. */
   var DAY_META = {
     '1': {
+      date: '2026-12-23', label: '아행', jp: 'あいうえお',
       today: '<strong>1일차</strong> · 오늘은 아행 5글자 + 단어 4개 + 인사 2마디',
       quizTitle: '1일차 오늘의 테스트'
     },
     '2': {
+      date: '2026-12-24', label: '카행', jp: 'かきくけこ',
       today: '<strong>2일차</strong> · 오늘은 카행 5글자 + 단어 4개 + 여행 회화 2마디',
       quizTitle: '2일차 오늘의 테스트'
-    }    ,
+    },
     '3': {
+      date: '2026-12-25', label: '사행', jp: 'さしすせそ',
       today: '<strong>3일차</strong> · 오늘은 사행 5글자 + 단어 4개 + 여행 회화 2마디',
       quizTitle: '3일차 오늘의 테스트'
     }
   };
+  var WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
+  function dateOf(dayKey){
+    var p = String(DAY_META[dayKey].date).split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  function monthOf(dayKey){ return String(DAY_META[dayKey].date).slice(0, 7); }
+  function monthLabel(m){ var p = m.split('-'); return p[0] + '년 ' + (+p[1]) + '월'; }
+  function monthShort(m){ return (+m.split('-')[1]) + '월'; }
+  function dateLabel(dayKey){
+    var d = dateOf(dayKey);
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEKDAY[d.getDay()] + ')';
+  }
+  function dateFull(dayKey){
+    var d = dateOf(dayKey);
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEKDAY[d.getDay()] + ')';
+  }
+  var DAY_ORDER = Object.keys(DAY_META).sort(function(a, b){ return dateOf(a) - dateOf(b); });
+  var TODAY_STR = (function(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); })();
+
   var CUR_DAY = '1';
-  var dayBtns = $$('.day-btn');
+  var PICK_MONTH = monthOf(DAY_ORDER[DAY_ORDER.length - 1]);
+  var dayCenter = $('#dayCenter');
+  var prevBtn = $('#prevDay');
+  var nextBtn = $('#nextDay');
+  var pickerEl = $('#datePicker');
+  var monthChipsEl = $('#monthChips');
+  var dayChipsEl = $('#dayChips');
+
+  function monthsInData(){
+    var list = [];
+    DAY_ORDER.forEach(function(k){ var m = monthOf(k); if (list.indexOf(m) < 0) list.push(m); });
+    return list;
+  }
+  function renderMonthChips(){
+    monthChipsEl.innerHTML = monthsInData().map(function(m){
+      return '<button type="button" class="month-chip" data-month="' + m + '" aria-pressed="' + (m === PICK_MONTH ? 'true' : 'false') + '" aria-label="' + monthLabel(m) + '">' + monthShort(m) + '</button>';
+    }).join('');
+  }
+  function renderDayChips(){
+    dayChipsEl.innerHTML = DAY_ORDER.filter(function(k){ return monthOf(k) === PICK_MONTH; }).map(function(k){
+      var d = dateOf(k);
+      var isToday = DAY_META[k].date === TODAY_STR;
+      return '<button type="button" class="day-chip' + (isToday ? ' is-today' : '') + '" data-day="' + k + '" aria-pressed="' + (k === CUR_DAY ? 'true' : 'false') + '"' +
+        ' aria-label="' + dateFull(k) + ', ' + k + '일차 ' + DAY_META[k].label + (isToday ? ', 오늘' : '') + '">' +
+        '<span class="dc-n">' + d.getDate() + '</span>' +
+        '<span class="dc-t">' + (isToday ? '오늘' : k + '일차') + '</span></button>';
+    }).join('');
+  }
 
   function showDay(n, focusDay, persist){
     var key = String(n);
-    if (!DAY_META[key]) key = '1';
+    if (!DAY_META[key]) key = DAY_ORDER[DAY_ORDER.length - 1];
     CUR_DAY = key;
+    PICK_MONTH = monthOf(key);
     stopDrill();
-    dayBtns.forEach(function(b){
-      var on = b.getAttribute('data-day') === key;
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-      b.tabIndex = on ? 0 : -1;
-      if (on && focusDay) b.focus();
-    });
+    var idx = DAY_ORDER.indexOf(key);
+    if (prevBtn) {
+      prevBtn.disabled = (idx <= 0);
+      prevBtn.setAttribute('aria-label', idx > 0 ? ('이전 날 · ' + DAY_ORDER[idx - 1] + '일차') : '이전 날 없음');
+    }
+    if (nextBtn) {
+      nextBtn.disabled = (idx >= DAY_ORDER.length - 1);
+      nextBtn.setAttribute('aria-label', idx < DAY_ORDER.length - 1 ? ('다음 날 · ' + DAY_ORDER[idx + 1] + '일차') : '다음 날 없음');
+    }
+    var cd = $('#dayCenterDate');
+    if (cd) cd.textContent = '📅 ' + dateLabel(key);
+    var cday = $('#dayCenterDay');
+    if (cday) cday.innerHTML = key + '일차 · ' + escapeHtml(DAY_META[key].label) + ' <span class="jp" lang="ja">' + DAY_META[key].jp + '</span>';
     $$('.day-block').forEach(function(el){
       el.hidden = el.getAttribute('data-day') !== key;
     });
@@ -1591,23 +1741,48 @@ var AUDIO = {
     if (todayEl) todayEl.innerHTML = DAY_META[key].today;
     var titleEl = $('#quizTitle');
     if (titleEl) titleEl.textContent = DAY_META[key].quizTitle;
+    renderMonthChips();
+    renderDayChips();
     if (persist) store.set('jp_web_day_last', key);
     startQuiz(false);
+    if (focusDay && dayCenter) dayCenter.focus();
   }
 
-  dayBtns.forEach(function(b, i){
-    b.addEventListener('click', function(){
-      var d = b.getAttribute('data-day');
-      if (d === CUR_DAY) return;
-      showDay(d, false, true);
-    });
-    b.addEventListener('keydown', function(e){
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  function stepDay(delta){
+    var i = DAY_ORDER.indexOf(CUR_DAY) + delta;
+    if (i < 0 || i >= DAY_ORDER.length) return;
+    showDay(DAY_ORDER[i], false, true);
+  }
+  if (prevBtn) prevBtn.addEventListener('click', function(){ stepDay(-1); });
+  if (nextBtn) nextBtn.addEventListener('click', function(){ stepDay(1); });
+  if (dayCenter && pickerEl) dayCenter.addEventListener('click', function(){
+    var open = pickerEl.hidden;
+    pickerEl.hidden = !open;
+    dayCenter.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  if (monthChipsEl) monthChipsEl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.month-chip') : null;
+    if (!b) return;
+    var m = b.getAttribute('data-month');
+    if (!m || m === PICK_MONTH) return;
+    PICK_MONTH = m;
+    renderMonthChips();
+    renderDayChips();
+  });
+  if (dayChipsEl) dayChipsEl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.day-chip') : null;
+    if (!b) return;
+    var d = b.getAttribute('data-day');
+    if (!d || d === CUR_DAY) return;
+    showDay(d, false, true);
+  });
+  [prevBtn, nextBtn, dayCenter].forEach(function(el){
+    if (!el) return;
+    el.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       e.preventDefault();
-      var next = (i + (e.key === 'ArrowRight' ? 1 : -1) + dayBtns.length) % dayBtns.length;
-      var d = dayBtns[next].getAttribute('data-day');
-      if (d !== CUR_DAY) showDay(d, true, true);
-      else dayBtns[next].focus();
+      stepDay(e.key === 'ArrowRight' ? 1 : -1);
+      if (el.disabled && dayCenter) dayCenter.focus();
     });
   });
 
@@ -1941,7 +2116,7 @@ var AUDIO = {
   try { savedTab = sessionStorage.getItem('jp_tab'); } catch(e){}
   showTab(savedTab && panels[savedTab] ? savedTab : '1');
   var lastDay = store.get('jp_web_day_last');
-  showDay(DAY_META[lastDay] ? lastDay : '3', false, false);
+  showDay(DAY_META[lastDay] ? lastDay : DAY_ORDER[DAY_ORDER.length - 1], false, false);
 })();
 </script>
 </body>
