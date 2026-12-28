@@ -1748,7 +1748,7 @@
     a.onended = function () {
       if (audio !== a) { return; }
       renderCh(n, TL.ch[n].dur + 4);
-      setSay(n === TOTAL - 1 ? "🔄 처음부터 다시" : "🔊 설명 듣기", false);
+      setSay("🔊 다시 듣기", false);
       if (autoMode && n + 1 < TOTAL) {
         var nx = n + 1;
         autoTimer = setTimeout(function () { if (tk === token) { playFrom(nx, false); } }, TL.ch[n].tail * 1000);
