@@ -692,30 +692,6 @@
   .know.prio > b{font-size:calc((12.4px) * var(--ts,1));}
   .know.prio p{font-size:calc((12.0px) * var(--ts,1));font-weight:900;color:#3b2a12;}
 
-  /* ── 안내 줄 목록 (c6) ── */
-  .escs{display:flex;flex-direction:column;gap:4px;}
-  .es{display:flex;align-items:flex-start;gap:7px;min-width:0;background:#f7faff;
-    border:1.2px solid #dbe6f7;border-radius:10px;padding:5px 8px;}
-  .es i{flex:0 0 auto;width:21px;height:21px;margin-top:1px;border-radius:99px;background:#c0392b;color:#fff;
-    font-style:normal;font-size:calc((12.0px) * var(--ts,1));font-weight:900;display:flex;
-    align-items:center;justify-content:center;line-height:1;}
-  .es > div{flex:1 1 auto;min-width:0;}
-  .es b{display:block;font-size:calc((12.4px) * var(--ts,1));font-weight:900;color:#123b7a;
-    letter-spacing:-.35px;line-height:1.22;word-break:keep-all;}
-  .es span{display:block;font-size:calc((11.4px) * var(--ts,1));font-weight:700;color:#2b3546;
-    letter-spacing:-.35px;line-height:1.28;word-break:keep-all;}
-  .es span b{display:inline;color:#9c3226;font-weight:900;font-size:inherit;}
-  .callwifi{display:flex;align-items:center;gap:8px;background:#eaf4ff;border:1.5px solid #9cc3ee;
-    border-radius:12px;padding:5px 8px;min-width:0;}
-  .callwifi .cnum{flex:0 0 auto;width:66px;height:42px;border-radius:10px;background:#1b63c9;color:#fff;
-    font-size:calc((11.6px) * var(--ts,1));font-weight:900;display:flex;align-items:center;
-    justify-content:center;letter-spacing:-.4px;line-height:1.12;text-align:center;}
-  .callwifi .ctx{flex:1 1 auto;min-width:0;}
-  .callwifi .ctx b{display:block;font-size:calc((11.6px) * var(--ts,1));font-weight:900;color:#123b7a;
-    letter-spacing:-.3px;line-height:1.22;word-break:keep-all;}
-  .callwifi .ctx span{display:block;font-size:calc((10.2px) * var(--ts,1));font-weight:800;color:#3a516e;
-    letter-spacing:-.3px;line-height:1.24;word-break:keep-all;}
-
   /* ── 5장: 상황별 정리 + 빠른 설정창 그림 (c4) ── */
   .sits{display:flex;flex-direction:column;gap:3px;}
   .sit{display:block;background:#f7faff;border:1.2px solid #dbe6f7;border-radius:10px;padding:4px 8px 5px;min-width:0;}
@@ -972,51 +948,6 @@
   .by-knob{animation-name:byDay;animation-duration:1.5s;animation-iteration-count:infinite;animation-delay:.5s;animation-timing-function:ease-in-out;}
   .by-arrow2{animation-name:byNudge;animation-duration:1.5s;animation-iteration-count:infinite;animation-delay:.5s;animation-timing-function:ease-in-out;}
 
-  /* ── 중간 확인 퀴즈 카드 ── */
-  .by .mq{display:block;background:#ffffff;border:1.8px solid #d9e4f4;border-radius:16px;
-    padding:6px 9px 7px;box-shadow:0 4px 14px rgba(30,60,110,.08);}
-  .by .mq-top{display:flex;align-items:center;gap:6px;}
-  .by .mq-n{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 10px;
-    border-radius:99px;background:#0c6f9b;color:#fff;font-size:calc((12.6px) * var(--ts,1));font-weight:900;letter-spacing:.2px;}
-  .by .mq-t{font-size:calc((11.4px) * var(--ts,1));font-weight:900;color:#0b5d9c;background:#e4f1fb;
-    border:1.3px solid #b7d7ee;border-radius:99px;padding:0 8px;line-height:1.45;}
-  .by .mq-ok{margin-left:auto;font-size:calc((11.8px) * var(--ts,1));font-weight:900;color:#14572e;
-    background:#dff5e6;border:1.3px solid #9bd5ad;border-radius:99px;padding:0 8px;line-height:1.45;}
-  .by .mq-q{margin:4px 0 0;font-size:calc((clamp(15.6px,4.25vw,18.4px)) * var(--ts,1));font-weight:900;
-    line-height:1.26;letter-spacing:-.6px;color:#12233a;word-break:keep-all;}
-  .by .mq-q b{color:#b0431a;}
-  .by .mq-o{display:flex;flex-direction:column;gap:4px;margin-top:5px;}
-  .by .mq.done .mq-o{display:none;}
-  .by .mo{display:flex;align-items:center;gap:7px;width:100%;text-align:left;cursor:pointer;
-    font-family:inherit;background:#f5f8fd;border:1.8px solid #c9d9ee;border-radius:12px;
-    padding:4px 8px;min-height:36px;transition:background .15s,border-color .15s,transform .12s;}
-  .by .mo:active{animation:byTap .16s ease;transform:scale(.97);}
-  .by .mo em{flex:0 0 auto;font-style:normal;width:21px;height:21px;border-radius:99px;
-    background:#0c6f9b;color:#fff;display:flex;align-items:center;justify-content:center;
-    font-size:calc((12.6px) * var(--ts,1));font-weight:900;line-height:1;}
-  .by .mo span{flex:1 1 auto;min-width:0;font-size:calc((clamp(13.4px,3.65vw,15.2px)) * var(--ts,1));
-    font-weight:800;color:#1a2a40;line-height:1.24;letter-spacing:-.4px;word-break:keep-all;}
-  .by .mo span b{font-weight:900;color:#0b5d9c;}
-  .by .mo.ok{background:#e3f6e9;border-color:#2e9e5b;}
-  .by .mo.ok em{background:#2e9e5b;}
-  .by .mo.ok::after{content:"✓";flex:0 0 auto;font-weight:900;color:#1d7a44;font-size:calc((15px) * var(--ts,1));}
-  .by .mo.no{background:#fdecec;border-color:#e05252;}
-  .by .mo.no em{background:#e05252;}
-  .by .mo.no::after{content:"✕";flex:0 0 auto;font-weight:900;color:#c53030;font-size:calc((14px) * var(--ts,1));}
-  .by .mq-r{margin-top:5px;background:#eef8f1;border:1.5px solid #a9d9b6;border-radius:11px;padding:5px 8px;animation:byIn .28s ease both;}
-  .by .mq-r.bad{background:#fff4e6;border-color:#f0c58f;}
-  .by .mq-s{margin:0;font-size:calc((clamp(13.4px,3.65vw,15.2px)) * var(--ts,1));font-weight:900;color:#14572e;letter-spacing:-.4px;}
-  .by .mq-r.bad .mq-s{color:#8a4a06;}
-  .by .mq-s b{font-weight:900;}
-  .by .mq-w{margin:2px 0 0;font-size:calc((clamp(11.8px,3.2vw,13.2px)) * var(--ts,1));font-weight:800;line-height:1.34;color:#33475c;letter-spacing:-.35px;word-break:keep-all;}
-  .by .mq-w b{color:#0b5d9c;font-weight:900;}
-  .by .mq-foot{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
-  .by .mq-msg{margin:0;text-align:center;font-size:calc((12.4px) * var(--ts,1));font-weight:900;color:#4b5d72;}
-  .by .mq-msg.ok{color:#14572e;}
-  .by .mq-again{font-family:inherit;cursor:pointer;font-size:calc((12.4px) * var(--ts,1));font-weight:900;color:#fff;
-    background:#0c6f9b;border:none;border-radius:10px;padding:4px 12px;}
-  .by .mq-again:active{transform:scale(.96);}
-
   /* ── 오늘의 외우기 카드 ── */
   .by .memo{display:block;border-radius:16px;padding:8px 9px 9px;
     background:#fffdf4;border:2.2px solid #f0c94f;box-shadow:0 5px 16px rgba(150,115,10,.14);}
@@ -1039,7 +970,7 @@
     padding:0 4px;color:#0b5d9c;font-weight:900;line-height:1.28;}
 
   @media (prefers-reduced-motion:reduce){
-    .by-arrow,.by-lens,.by-good,.by-knob,.by-arrow2,.by .mq-r{animation:none !important;}
+    .by-arrow,.by-lens,.by-good,.by-knob,.by-arrow2{animation:none !important;}
   }
 
   /* ── 작은 화면(411×546 등) 촘촘한 조정 ── */
@@ -1080,18 +1011,6 @@
     .by .ana-cap{font-size:calc((clamp(11.0px,2.95vw,12.2px)) * var(--ts,1));margin-top:2px;}
     .by .byfoot{font-size:calc((clamp(12.6px,3.4vw,13.8px)) * var(--ts,1));padding:2px 7px;}
     .by .byfoot.sm{font-size:calc((11.0px) * var(--ts,1));padding:2px 7px;}
-    .by .mq{padding:3px 7px 3px;border-radius:13px;}
-    .by .mq-n{height:18px;padding:0 8px;font-size:calc((11.2px) * var(--ts,1));}
-    .by .mq-t, .by .mq-ok{font-size:calc((10.4px) * var(--ts,1));}
-    .by .mq-q{font-size:calc((clamp(13.4px,3.5vw,14.8px)) * var(--ts,1));margin-top:1px;line-height:1.2;}
-    .by .mq-o{gap:3px;margin-top:3px;}
-    .by .mo{min-height:23px;padding:2px 7px;gap:5px;border-radius:10px;}
-    .by .mo em{width:17px;height:17px;font-size:calc((10.6px) * var(--ts,1));}
-    .by .mo span{font-size:calc((clamp(11.8px,3.1vw,13.0px)) * var(--ts,1));}
-    .by .mq-r{margin-top:2px;padding:3px 7px;}
-    .by .mq-s{font-size:calc((clamp(12.0px,3.1vw,13.0px)) * var(--ts,1));line-height:1.22;}
-    .by .mq-w{font-size:calc((clamp(10.8px,2.85vw,11.8px)) * var(--ts,1));line-height:1.24;}
-    .by .mq-msg{font-size:calc((11.2px) * var(--ts,1));}
     .by .memo{padding:6px 8px 7px;}
     .by .memo-l{gap:3px;margin-top:4px;}
     .by .memo-l li{padding:3px 6px;}
