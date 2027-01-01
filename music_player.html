@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1730">
+<title>권태석 님의 추억 음악방</title>
+<meta name="description" content="직접 만든 노래와 추억 영상 8편을 큰 버튼 하나로 편하게 감상하는 음악방">
+<style>
+  :root{
+    --navy-0:#071022;
+    --navy-1:#0c1a36;
+    --navy-2:#13264c;
+    --navy-3:#1c3463;
+    --gold:#e0b45a;
+    --gold-2:#f6d88e;
+    --gold-3:#b98c36;
+    --cream:#fff6e2;
+    --cream-2:#e9dcc0;
+    --muted:#b9c4da;
+    --line:rgba(224,180,90,.35);
+    --shadow:0 14px 40px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    color:var(--cream);
+    background:
+      radial-gradient(1100px 520px at 12% -8%, rgba(224,180,90,.16), transparent 60%),
+      radial-gradient(900px 480px at 100% 0%, rgba(56,102,190,.30), transparent 62%),
+      linear-gradient(180deg, var(--navy-1) 0%, var(--navy-0) 55%, #050b18 100%);
+    background-attachment:fixed;
+    min-height:100vh;
+    line-height:1.45;
+    overflow-x:hidden;
+    word-break:keep-all;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:22px 16px 40px}
+
+  /* ── 머리말 ── */
+  header.top{display:flex;align-items:center;gap:18px;padding:8px 4px 18px}
+  .disc{
+    flex:0 0 auto;width:76px;height:76px;border-radius:50%;
+    background:
+      radial-gradient(circle at 50% 50%, var(--gold-2) 0 7%, #1a1305 7.5% 10%, transparent 10.5%),
+      repeating-radial-gradient(circle at 50% 50%, #0a0a0f 0 2px, #1c1c26 2px 4px),
+      #0a0a0f;
+    border:3px solid var(--gold);
+    box-shadow:0 0 0 4px rgba(224,180,90,.15), var(--shadow);
+    position:relative;
+  }
+  .disc::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg, rgba(255,255,255,.22), transparent 18%, transparent 32%, rgba(255,255,255,.22) 50%, transparent 68%, transparent 82%, rgba(255,255,255,.22) 100%);
+    opacity:.8;
+  }
+  .disc.spin::after{animation:spin 6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){.disc.spin::after{animation:none}}
+  .kicker{
+    display:inline-block;font-size:clamp(15px,1.6vw,18px);font-weight:700;letter-spacing:.02em;
+    color:var(--gold-2);background:rgba(224,180,90,.12);border:1px solid var(--line);
+    border-radius:999px;padding:4px 14px;
+  }
+  h1{
+    font-size:clamp(28px,4.4vw,46px);font-weight:900;letter-spacing:-.02em;line-height:1.2;
+    background:linear-gradient(180deg,#fff8e6 10%, var(--gold-2) 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-top:6px;
+  }
+  header.top p.sub{font-size:clamp(17px,2.1vw,22px);color:var(--cream-2);margin-top:4px;font-weight:600}
+
+  /* ── 지금 재생 중 (메인 플레이어) ── */
+  .now{
+    background:linear-gradient(180deg, var(--navy-2), var(--navy-1));
+    border:2px solid var(--gold);border-radius:26px;
+    box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.06);
+    padding:16px;overflow:hidden;
+  }
+  .stage{
+    position:relative;width:100%;height:min(58vh,560px);min-height:280px;
+    background:#000;border-radius:18px;overflow:hidden;border:1px solid rgba(224,180,90,.45);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .stage video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+  .now-meta{padding:16px 6px 6px;text-align:center}
+  .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:8px}
+  .badge{
+    font-size:clamp(15px,1.6vw,18px);font-weight:800;border-radius:999px;padding:4px 14px;
+    background:rgba(224,180,90,.16);color:var(--gold-2);border:1px solid var(--line);white-space:nowrap;
+  }
+  .badge.plain{background:rgba(255,255,255,.07);color:var(--cream-2);border-color:rgba(255,255,255,.18)}
+  #nowTitle{font-size:clamp(24px,3.4vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.25;color:var(--cream)}
+  #nowDesc{font-size:clamp(17px,2vw,21px);color:var(--cream-2);margin-top:6px}
+
+  .controls{
+    display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:10px;margin-top:16px;
+  }
+  .btn{
+    appearance:none;border:none;cursor:pointer;font-family:inherit;
+    border-radius:18px;min-height:66px;padding:10px 8px;
+    font-size:clamp(19px,2.2vw,24px);font-weight:800;letter-spacing:-.01em;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .08s ease, filter .15s ease, background .15s ease;
+    user-select:none;line-height:1.2;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+  .btn.play{
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    color:#231803;box-shadow:0 8px 22px rgba(224,180,90,.35);
+    font-size:clamp(22px,2.8vw,30px);font-weight:900;
+  }
+  .btn.play:hover{filter:brightness(1.06)}
+  .btn.nav{
+    background:rgba(255,255,255,.07);color:var(--cream);
+    border:2px solid var(--line);
+  }
+  .btn.nav:hover{background:rgba(224,180,90,.16)}
+  .btn.nav:disabled{opacity:.38;cursor:default}
+  .btn.auto{
+    grid-column:1 / -1;min-height:56px;font-size:clamp(17px,2vw,21px);
+    background:rgba(224,180,90,.14);color:var(--gold-2);border:2px solid var(--gold);
+  }
+  .btn.auto[aria-pressed="false"]{
+    background:rgba(255,255,255,.05);color:var(--muted);border-color:rgba(255,255,255,.22);
+  }
+
+  /* ── 분류 탭 ── */
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 16px;justify-content:center}
+  .tab{
+    appearance:none;cursor:pointer;font-family:inherit;
+    min-height:56px;padding:8px 20px;border-radius:999px;
+    font-size:clamp(18px,2vw,21px);font-weight:800;letter-spacing:-.01em;
+    background:rgba(255,255,255,.06);color:var(--cream-2);
+    border:2px solid rgba(255,255,255,.18);
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .tab:hover{border-color:var(--gold)}
+  .tab[aria-selected="true"]{
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    color:#231803;border-color:var(--gold-2);box-shadow:0 6px 18px rgba(224,180,90,.3);
+  }
+  .tab:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+
+  /* ── 곡 목록 카드 ── */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;
+  }
+  .card{
+    position:relative;display:flex;flex-direction:column;text-align:left;
+    appearance:none;font-family:inherit;cursor:pointer;color:var(--cream);
+    background:linear-gradient(180deg, var(--navy-2), var(--navy-1));
+    border:2px solid rgba(224,180,90,.25);border-radius:22px;overflow:hidden;
+    padding:0;transition:transform .12s ease, border-color .15s, box-shadow .15s;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--gold)}
+  .card:focus-visible{outline:3px solid var(--gold-2);outline-offset:3px}
+  .card .thumb{position:relative;width:100%;aspect-ratio:1 / 1;background:radial-gradient(circle at 50% 45%, #1a2c52 0%, #060d1c 100%);overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .card .thumb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;transition:transform .3s ease}
+  .card:hover .thumb img{transform:scale(1.04)}
+  .card .playic{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:68px;height:68px;border-radius:50%;
+    background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    color:#231803;display:flex;align-items:center;justify-content:center;
+    font-size:30px;padding-left:5px;
+    box-shadow:0 6px 20px rgba(0,0,0,.55), 0 0 0 5px rgba(255,246,226,.22);
+  }
+  .card .cat{
+    position:absolute;left:10px;top:10px;font-size:14px;font-weight:800;
+    background:rgba(7,16,34,.82);color:var(--gold-2);border:1px solid var(--line);
+    padding:3px 10px;border-radius:999px;
+  }
+  .card .len{
+    position:absolute;right:10px;bottom:10px;font-size:15px;font-weight:800;
+    background:rgba(7,16,34,.85);color:var(--cream);padding:3px 10px;border-radius:999px;
+  }
+  .card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .card .name{font-size:clamp(19px,2vw,21px);font-weight:900;letter-spacing:-.02em;line-height:1.3}
+  .card .date{font-size:16px;color:var(--muted);font-weight:600}
+  .card .nowmark{
+    display:none;align-self:flex-start;margin-top:6px;font-size:15px;font-weight:800;
+    color:#231803;background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    border-radius:999px;padding:3px 12px;
+  }
+  .card.playing{
+    border-color:var(--gold-2);
+    box-shadow:0 0 0 3px rgba(224,180,90,.35), 0 10px 30px rgba(224,180,90,.22);
+  }
+  .card.playing .nowmark{display:inline-block}
+  .card.playing .playic{display:none}
+  .card[hidden]{display:none}
+
+  /* ── 공유·안내 ── */
+  .share{
+    margin-top:28px;background:rgba(255,255,255,.05);border:1px solid rgba(224,180,90,.3);
+    border-radius:22px;padding:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center;
+    text-align:center;
+  }
+  .share .txt{font-size:clamp(17px,2vw,20px);color:var(--cream-2);font-weight:600;flex:1 1 260px}
+  .btn.copy{
+    min-height:58px;padding:8px 24px;background:linear-gradient(180deg,var(--gold-2),var(--gold));
+    color:#231803;font-size:clamp(18px,2vw,21px);flex:0 0 auto;
+  }
+  .url{
+    width:100%;font-size:16px;color:var(--muted);font-weight:600;
+    word-break:break-all;
+  }
+  .copied{color:var(--gold-2);font-weight:800}
+  footer{margin-top:22px;text-align:center;color:var(--muted);font-size:16px;font-weight:600;line-height:1.7}
+
+  @media (min-width:760px){
+    .wrap{padding:28px 24px 48px}
+    .now{padding:22px}
+    .grid{gap:20px}
+  }
+  @media (max-width:520px){
+    .wrap{padding:16px 12px 32px}
+    .stage{height:52vh;min-height:240px}
+    .grid{grid-template-columns:1fr}
+    .card{flex-direction:row;align-items:stretch}
+    .card .thumb{width:150px;flex:0 0 150px;aspect-ratio:1 / 1}
+    .card .playic{width:52px;height:52px;font-size:23px;box-shadow:0 4px 14px rgba(0,0,0,.55), 0 0 0 4px rgba(255,246,226,.22)}
+    .card .cat{display:none}
+    .card .body{justify-content:center;padding:10px 12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="disc" id="disc" aria-hidden="true"></div>
+    <div>
+      <span class="kicker">🎵 스마트 청춘대학 · 추억 음악방</span>
+      <h1>권태석 님의 추억 음악방</h1>
+      <p class="sub">직접 만든 노래와 추억 영상 10편</p>
+    </div>
+  </header>
+
+  <section class="now" aria-label="지금 재생 중인 영상">
+    <div class="stage">
+      <video id="video" playsinline controls preload="metadata" poster="music/poster_1.jpg" aria-label="지금 재생 중인 영상">
+        <source id="vsrc" src="music/01_spring_77.mp4" type="video/mp4">
+        이 브라우저는 동영상을 재생하지 못합니다.
+      </video>
+    </div>
+    <div class="now-meta">
+      <div class="badges">
+        <span class="badge" id="nowCat">계절·추억</span>
+        <span class="badge plain" id="nowDate">2027.01.01</span>
+        <span class="badge plain" id="nowDur">1:38</span>
+        <span class="badge plain" id="nowNum">1 / 10</span>
+      </div>
+      <h2 id="nowTitle">일흔일곱, 그 시절 우리들의 봄날</h2>
+      <div id="nowDesc">교복 입던 그 시절, 봄날의 운동장을 다시 걷다</div>
+
+      <div class="controls">
+        <button class="btn nav" id="btnPrev" type="button" aria-label="이전 곡">◀ 이전 곡</button>
+        <button class="btn play" id="btnPlay" type="button" aria-label="재생">▶ 재생</button>
+        <button class="btn nav" id="btnNext" type="button" aria-label="다음 곡">다음 곡 ▶</button>
+        <button class="btn auto" id="btnAuto" type="button" aria-pressed="true">🔁 연속 재생 : 켜짐</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="영상 분류">
+    <button class="tab" role="tab" aria-selected="true" data-cat="all" type="button">전체 (10)</button>
+    <button class="tab" role="tab" aria-selected="false" data-cat="memory" type="button">계절·추억 (6)</button>
+    <button class="tab" role="tab" aria-selected="false" data-cat="forever" type="button">포에버공동체 (2)</button>
+    <button class="tab" role="tab" aria-selected="false" data-cat="family" type="button">가족·춤 (2)</button>
+  </nav>
+
+  <main>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <section class="share" aria-label="공유">
+    <div class="txt">이 음악방을 가족·친구에게 보내고 싶다면 주소를 복사해 보내세요.</div>
+    <button class="btn copy" id="btnCopy" type="button">📋 링크 복사</button>
+    <div class="url" id="urlText"></div>
+  </section>
+
+  <footer>
+    만든 날 2027년 1월 1일 · 권태석 님의 추억 음악방<br>
+    휴대폰에서는 큰 ▶ 버튼을 누르면 바로 재생됩니다.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var TRACKS = [
+    {id:1, cat:"memory",  catName:"계절·추억", title:"일흔일곱, 그 시절 우리들의 봄날",
+     desc:"교복 입던 그 시절, 봄날의 운동장을 다시 걷다", date:"2027.01.01", dur:"1:38",
+     src:"music/01_spring_77.mp4", poster:"music/poster_1.jpg"},
+    {id:2, cat:"memory",  catName:"계절·추억", title:"눈 내리던 그 겨울밤",
+     desc:"군고구마와 따뜻한 기억이 피어오르는 겨울밤", date:"2027.01.01", dur:"2:17",
+     src:"music/02_winter_night.mp4", poster:"music/poster_2.jpg"},
+    {id:3, cat:"memory",  catName:"계절·추억", title:"2027 새해 인사 & 새해 행복 송",
+     desc:"부부의 노래로 전하는 2027 새해 인사", date:"2027.01.01", dur:"1:12",
+     src:"music/03_newyear_happy.mp4", poster:"music/poster_3.jpg"},
+    {id:4, cat:"memory",  catName:"계절·추억", title:"그대와 함께 걷고 싶어라",
+     desc:"가을 단풍길, 그대와 함께 걷고 싶은 마음을 담은 노래", date:"2027.01.01", dur:"3:01",
+     src:"music/04_walk_together.mp4", poster:"music/poster_4.jpg"},
+    {id:5, cat:"memory",  catName:"계절·추억", title:"가을의 약속",
+     desc:"수채화빛 가을 단풍 속에 남긴 약속", date:"2027.01.01", dur:"2:48",
+     src:"music/05_autumn_promise.mp4", poster:"music/poster_5.jpg"},
+    {id:6, cat:"memory",  catName:"계절·추억", title:"크리스마스 캐롤 1분 영상",
+     desc:"신나는 크리스마스 캐롤 한 곡", date:"2026.12.23", dur:"1:00",
+     src:"music/06_christmas_carol.mp4", poster:"music/poster_6.jpg"},
+    {id:7, cat:"forever", catName:"포에버공동체", title:"믿음의 어른으로 산다는 것",
+     desc:"포에버공동체 주제가 뮤직비디오", date:"2026.12.02", dur:"2:54",
+     src:"music/07_faith_mv.mp4", poster:"music/poster_7.jpg"},
+    {id:8, cat:"forever", catName:"포에버공동체", title:"2026 포에버공동체 종강예배 콘서트 이야기",
+     desc:"2026년 한 해를 마무리한 종강예배 콘서트", date:"2026.12.04", dur:"4:53",
+     src:"music/08_forever_concert.mp4", poster:"music/poster_8.jpg"},
+    {id:9, cat:"family",  catName:"가족·즐거운 춤", title:"하와이 알로하 훌라춤",
+     desc:"푸른 바다를 배경으로 전하는 알로하의 설렘", date:"2026.12.05", dur:"2:09",
+     src:"music/09_hula_dance.mp4", poster:"music/poster_9.jpg"},
+    {id:10, cat:"family", catName:"가족·즐거운 춤", title:"손주 신나는 춤",
+     desc:"손주의 신나는 1분 춤 — 보고 있으면 미소가", date:"2026.12.11", dur:"1:00",
+     src:"music/10_grandson_dance.mp4", poster:"music/poster_10.jpg"}
+  ];
+
+  var video = document.getElementById("video");
+  var vsrc = document.getElementById("vsrc");
+  var grid = document.getElementById("grid");
+  var disc = document.getElementById("disc");
+  var btnPlay = document.getElementById("btnPlay");
+  var btnPrev = document.getElementById("btnPrev");
+  var btnNext = document.getElementById("btnNext");
+  var btnAuto = document.getElementById("btnAuto");
+  var btnCopy = document.getElementById("btnCopy");
+  var tabBtns = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+
+  var current = 0;          // TRACKS index
+  var autoNext = true;
+  var filter = "all";
+
+  function visibleIndexes(){
+    var out = [];
+    TRACKS.forEach(function(t, i){ if (filter === "all" || t.cat === filter) out.push(i); });
+    return out;
+  }
+
+  /* ── 카드 만들기 ── */
+  TRACKS.forEach(function(t, i){
+    var card = document.createElement("button");
+    card.type = "button";
+    card.className = "card";
+    card.dataset.cat = t.cat;
+    card.dataset.idx = String(i);
+    card.setAttribute("aria-label", t.title + " 재생 (" + t.dur + ")");
+    card.innerHTML =
+      '<div class="thumb">' +
+        '<img src="' + t.poster + '" alt="' + t.title + ' 대표 사진" loading="lazy">' +
+        '<span class="cat">' + t.catName + '</span>' +
+        '<span class="playic" aria-hidden="true">▶</span>' +
+        '<span class="len">' + t.dur + '</span>' +
+      '</div>' +
+      '<div class="body">' +
+        '<div class="name">' + t.title + '</div>' +
+        '<div class="date">' + t.date + '</div>' +
+        '<span class="nowmark">♪ 재생 중</span>' +
+      '</div>';
+    card.addEventListener("click", function(){ selectTrack(i, true); });
+    grid.appendChild(card);
+  });
+  var cardEls = Array.prototype.slice.call(grid.children);
+
+  /* ── 화면 표시 갱신 ── */
+  function paint(){
+    var t = TRACKS[current];
+    document.getElementById("nowCat").textContent = t.catName;
+    document.getElementById("nowDate").textContent = t.date;
+    document.getElementById("nowDur").textContent = t.dur;
+    document.getElementById("nowNum").textContent = (current + 1) + " / " + TRACKS.length;
+    document.getElementById("nowTitle").textContent = t.title;
+    document.getElementById("nowDesc").textContent = t.desc;
+    cardEls.forEach(function(c, i){
+      c.classList.toggle("playing", i === current);
+      if (i === current) c.setAttribute("aria-current", "true");
+      else c.removeAttribute("aria-current");
+    });
+  }
+
+  function setPlayLabel(){
+    var paused = video.paused || video.ended;
+    btnPlay.textContent = paused ? "▶ 재생" : "⏸ 일시정지";
+    btnPlay.setAttribute("aria-label", paused ? "재생" : "일시정지");
+    disc.classList.toggle("spin", !paused);
+  }
+
+  /* ── 곡 선택 ── */
+  function selectTrack(i, shouldPlay, keepScroll){
+    current = i;
+    var t = TRACKS[i];
+    video.pause();
+    video.setAttribute("poster", t.poster);
+    if (vsrc.getAttribute("src") !== t.src) {
+      vsrc.setAttribute("src", t.src);
+      video.load();
+    } else {
+      video.currentTime = 0;
+    }
+    paint();
+    setPlayLabel();
+    if (!keepScroll) {
+      var nowEl = document.querySelector(".now");
+      if (nowEl && nowEl.getBoundingClientRect().top < 0) {
+        window.scrollTo({top: 0, behavior: "smooth"});
+      } else if (nowEl) {
+        nowEl.scrollIntoView({behavior: "smooth", block: "start"});
+      }
+    }
+    if (shouldPlay) {
+      var p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.then(function(){ setPlayLabel(); }).catch(function(){
+          /* 자동재생이 막히면 큰 재생 버튼을 눌러 달라고 조용히 안내 */
+          setPlayLabel();
+          btnPlay.classList.add("attention");
+        });
+      }
+    }
+  }
+
+  /* ── 버튼 동작 ── */
+  btnPlay.addEventListener("click", function(){
+    if (video.paused || video.ended) {
+      var p = video.play();
+      if (p && typeof p.catch === "function") p.catch(function(){ setPlayLabel(); });
+    } else {
+      video.pause();
+    }
+  });
+
+  function step(dir){
+    var list = visibleIndexes();
+    if (list.length === 0) list = TRACKS.map(function(_, i){ return i; });
+    var pos = list.indexOf(current);
+    var nextPos;
+    if (pos === -1) nextPos = dir > 0 ? 0 : list.length - 1;
+    else nextPos = (pos + dir + list.length) % list.length;
+    selectTrack(list[nextPos], true);
+  }
+  btnPrev.addEventListener("click", function(){ step(-1); });
+  btnNext.addEventListener("click", function(){ step(1); });
+
+  btnAuto.addEventListener("click", function(){
+    autoNext = !autoNext;
+    btnAuto.setAttribute("aria-pressed", autoNext ? "true" : "false");
+    btnAuto.textContent = autoNext ? "🔁 연속 재생 : 켜짐" : "🔁 연속 재생 : 꺼짐";
+  });
+
+  video.addEventListener("play", setPlayLabel);
+  video.addEventListener("pause", setPlayLabel);
+  video.addEventListener("ended", function(){
+    setPlayLabel();
+    if (!autoNext) return;
+    var list = visibleIndexes();
+    if (list.length === 0) list = TRACKS.map(function(_, i){ return i; });
+    var pos = list.indexOf(current);
+    if (pos === -1 || pos >= list.length - 1) {
+      if (pos === list.length - 1) selectTrack(list[0], true); // 마지막 곡 뒤 처음으로
+      return;
+    }
+    selectTrack(list[pos + 1], true, true);
+  });
+
+  /* ── 분류 탭 ── */
+  tabBtns.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      filter = tab.dataset.cat;
+      tabBtns.forEach(function(b){ b.setAttribute("aria-selected", b === tab ? "true" : "false"); });
+      cardEls.forEach(function(c){ c.hidden = !(filter === "all" || c.dataset.cat === filter); });
+    });
+  });
+
+  /* ── 링크 복사 ── */
+  document.getElementById("urlText").textContent = location.href;
+  btnCopy.addEventListener("click", function(){
+    var text = location.href;
+    function done(){
+      var old = btnCopy.textContent;
+      btnCopy.textContent = "✅ 복사됐어요!";
+      btnCopy.classList.add("copied");
+      setTimeout(function(){ btnCopy.textContent = old; btnCopy.classList.remove("copied"); }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e) { window.prompt("아래 주소를 길게 눌러 복사하세요", text); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ── 첫 화면 ── */
+  paint();
+  setPlayLabel();
+})();
+</script>
+</body>
+</html>
